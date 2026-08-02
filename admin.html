@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de ventas - Patricia Abdón</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Lexend", sans-serif;
+            background-color: #f2f2f2;
+        }
+        h1, h2, h5 {
+            font-family: "Bebas Neue", sans-serif;
+        }
+        .top-bar {
+            background: #000;
+            color: #fff;
+            padding: 12px 0;
+        }
+        .badge-paid { background-color: #fac213; color: #000; }
+        .badge-shipped { background-color: #0bd87b; color: #000; }
+        .badge-pending { background-color: #ccc; color: #000; }
+        .badge-failed { background-color: #dc3545; }
+        .order-data {
+            background: #f7f7f7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .btn-ship {
+            background-color: #0bd87b;
+            color: #000;
+            border: none;
+        }
+        .btn-ship:hover { background-color: #09b868; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="top-bar mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span style="font-family: 'Bebas Neue'; font-size: 20px;">Panel de ventas</span>
+            <img src="img/patricia-abdon.svg" alt="Patricia Abdón" height="32" style="filter: invert(1);">
+        </div>
+    </div>
+
+    <div class="container" style="max-width: 860px;">
+        <!-- Login -->
+        <div id="login-view" class="d-none">
+            <div class="card shadow-sm mx-auto" style="max-width: 400px;">
+                <div class="card-body p-4">
+                    <h1>Ingresar</h1>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" required autocomplete="current-password">
+                        </div>
+                        <div class="alert alert-danger d-none" id="login-error"></div>
+                        <button type="submit" class="btn btn-dark w-100">Entrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel -->
+        <div id="panel-view" class="d-none">
+            <ul class="nav nav-pills mb-3" id="tabs">
+                <li class="nav-item"><button class="nav-link active" data-filter="paid">Para enviar</button></li>
+                <li class="nav-item"><button class="nav-link" data-filter="shipped">Enviados</button></li>
+                <li class="nav-item"><button class="nav-link" data-filter="all">Todos</button></li>
+            </ul>
+            <div id="orders-list"></div>
+            <div id="empty-msg" class="text-center text-muted py-5 d-none">No hay pedidos en esta vista.</div>
+        </div>
+    </div>
+
+    <script>
+        const loginView = document.getElementById("login-view");
+        const panelView = document.getElementById("panel-view");
+        const ordersList = document.getElementById("orders-list");
+        const emptyMsg = document.getElementById("empty-msg");
+        let currentFilter = "paid";
+
+        const STATUS_LABELS = {
+            pending: ["Sin pagar", "badge-pending"],
+            paid: ["Pagado", "badge-paid"],
+            shipped: ["Enviado", "badge-shipped"],
+            failed: ["Fallido", "badge-failed"],
+        };
+
+        function fmtARS(n) {
+            return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n));
+        }
+        function fmtDate(d) {
+            return new Date(d).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+        }
+        function esc(s) {
+            const div = document.createElement("div");
+            div.textContent = String(s ?? "");
+            return div.innerHTML;
+        }
+
+        async function loadOrders() {
+            let res;
+            try {
+                res = await fetch("/api/admin/orders?status=" + currentFilter);
+            } catch (e) {
+                loginView.classList.remove("d-none");
+                panelView.classList.add("d-none");
+                return;
+            }
+            if (res.status === 401) {
+                loginView.classList.remove("d-none");
+                panelView.classList.add("d-none");
+                return;
+            }
+            const { orders } = await res.json();
+            loginView.classList.add("d-none");
+            panelView.classList.remove("d-none");
+            renderOrders(orders);
+        }
+
+        function renderOrders(orders) {
+            ordersList.innerHTML = "";
+            emptyMsg.classList.toggle("d-none", orders.length > 0);
+            for (const o of orders) {
+                const [label, badgeClass] = STATUS_LABELS[o.status] || [o.status, "badge-pending"];
+                const card = document.createElement("div");
+                card.className = "card shadow-sm mb-3";
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div>
+                                <h5 class="mb-0">${esc(o.name)}</h5>
+                                <small class="text-muted">${esc(o.city)}, ${esc(o.province)} · ${fmtDate(o.created_at)}</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge ${badgeClass}">${label}</span>
+                                <div class="fw-bold">${fmtARS(o.amount)}</div>
+                            </div>
+                        </div>
+                        <details class="mt-2">
+                            <summary style="cursor:pointer;">Ver datos de envío</summary>
+                            <div class="order-data mt-2">
+                                <strong>Pedido:</strong> ${esc(o.id)}<br>
+                                <strong>Dirección:</strong> ${esc(o.address)}<br>
+                                <strong>Ciudad:</strong> ${esc(o.city)}, ${esc(o.province)} (CP ${esc(o.zip)})<br>
+                                <strong>Email:</strong> ${esc(o.email)}<br>
+                                <strong>Teléfono:</strong> ${esc(o.phone)}
+                                ${o.tracking ? `<br><strong>Seguimiento:</strong> ${esc(o.tracking)}` : ""}
+                                ${o.shipped_at ? `<br><strong>Enviado:</strong> ${fmtDate(o.shipped_at)}` : ""}
+                            </div>
+                        </details>
+                        <div class="ship-actions mt-3"></div>
+                    </div>`;
+
+                const actions = card.querySelector(".ship-actions");
+                if (o.status === "paid") {
+                    actions.innerHTML = `
+                        <div class="d-flex gap-2 flex-wrap">
+                            <input type="text" class="form-control form-control-sm tracking-input" style="max-width:220px;" placeholder="Nº de seguimiento (opcional)">
+                            <button class="btn btn-sm btn-ship">Marcar como enviado</button>
+                        </div>`;
+                    actions.querySelector(".btn-ship").addEventListener("click", () => shipOrder(o, actions));
+                } else if (o.status === "shipped") {
+                    const first = (o.name || "").split(" ")[0];
+                    const phoneDigits = (o.phone || "").replace(/\D/g, "");
+                    const waPhone = phoneDigits.startsWith("54") ? phoneDigits : "549" + phoneDigits;
+                    const text = `¡Hola ${first}! Soy Patricia Abdón. Tu libro "Tu Negocio en Modo Éxito" (pedido ${o.id}) ya fue despachado.` + (o.tracking ? ` Número de seguimiento: ${o.tracking}.` : "") + ` ¡Gracias por tu compra!`;
+                    actions.innerHTML = `<a class="btn btn-sm btn-outline-success" target="_blank" href="https://wa.me/${waPhone}?text=${encodeURIComponent(text)}">Avisar por WhatsApp</a>`;
+                }
+                ordersList.appendChild(card);
+            }
+        }
+
+        async function shipOrder(order, actionsEl) {
+            const tracking = actionsEl.querySelector(".tracking-input").value.trim();
+            if (!confirm(`¿Marcar el pedido de ${order.name} como enviado?` + (tracking ? `\nSeguimiento: ${tracking}` : ""))) return;
+            const btn = actionsEl.querySelector(".btn-ship");
+            btn.disabled = true;
+            btn.textContent = "Guardando…";
+            try {
+                const res = await fetch("/api/admin/ship", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id: order.id, tracking })
+                });
+                const json = await res.json();
+                if (!res.ok) throw new Error(json.error || "Error inesperado");
+                if (!json.emailSent) alert("El pedido quedó marcado como enviado, pero el email al comprador falló. Avisale por WhatsApp.");
+                if (json.waLink && confirm("¿Avisar también por WhatsApp?")) {
+                    window.open(json.waLink, "_blank");
+                }
+                loadOrders();
+            } catch (err) {
+                alert("Error: " + err.message);
+                btn.disabled = false;
+                btn.textContent = "Marcar como enviado";
+            }
+        }
+
+        document.getElementById("tabs").addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-filter]");
+            if (!btn) return;
+            document.querySelectorAll("#tabs .nav-link").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter;
+            loadOrders();
+        });
+
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errorBox = document.getElementById("login-error");
+            errorBox.classList.add("d-none");
+            const res = await fetch("/api/admin/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ password: document.getElementById("password").value })
+            });
+            if (res.ok) {
+                loadOrders();
+            } else {
+                const json = await res.json().catch(() => ({}));
+                errorBox.textContent = json.error || "Error al ingresar";
+                errorBox.classList.remove("d-none");
+            }
+        });
+
+        loadOrders();
+    </script>
+</body>
+</html>

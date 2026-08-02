@@ -1,0 +1,11 @@
+{
+  "name": "patricia-abdon-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing + venta del libro 'Tu Negocio en Modo Éxito'",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "resend": "^4.1.2"
+  }
+}

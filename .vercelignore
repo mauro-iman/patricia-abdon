@@ -1,0 +1,17 @@
+# Nunca deployar los PDFs del libro (el producto quedaría descargable gratis)
+*.pdf
+
+# Prototipos viejos y archivos de trabajo
+index-claude.html
+index-gemini.html
+index-rive.html
+vendor/
+css/style.sass
+css/style.css.map
+assets/assets.zip
+
+# Repo/tooling
+.git/
+node_modules/
+schema.sql
+README*

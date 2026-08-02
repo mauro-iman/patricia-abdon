@@ -147,6 +147,44 @@
         .card-body-10:before {
             content: "10";
         }
+        .buy-block {
+            margin-top: 24px;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background-color: #000;
+            color: #fff;
+            display: inline-block;
+            text-align: center;
+        }
+        .buy-price {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 40px;
+            line-height: 1;
+            min-height: 40px;
+        }
+        .btn-lo-quiero {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 48px;
+            border-radius: 8px;
+            background-color: #0bd87b;
+            color: #000 !important;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 28px;
+            text-decoration: none;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .btn-lo-quiero:hover {
+            background-color: #09b868;
+            transform: scale(1.04);
+        }
+        .buy-note {
+            font-family: "Lexend", sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            color: #bbb;
+            margin-top: 10px;
+        }
     </style>
 
 </head>
@@ -196,6 +234,11 @@
                 <h1>El libro</h1>
                 <p>El éxito en el ámbito comercial y estratégico no es el resultado del azar, sino de un camino estructurado que requiere planificación, conocimiento y aplicación efectiva de diversas estrategias. Este libro está diseñado como una guía práctica y reflexiva que acompaña al lector a través de diez capítulos interconectados, cada uno abordando un aspecto esencial para potenciar el desempeño comercial.</p>
                 <p>A lo largo de estas páginas, recorreremos un itinerario que inicia con los fundamentos y se profundiza en pilares clave para la construcción de un negocio sólido, rentable y competitivo. A continuación, una visión general de lo que encontrarás en este recorrido:</p>
+                <div class="buy-block">
+                    <div class="buy-price" id="buy-price">&nbsp;</div>
+                    <a href="/comprar" class="btn-lo-quiero" id="btn-lo-quiero">Lo quiero</a>
+                    <div class="buy-note">Envío incluido a todo el país · Solo Argentina · Pagás con Mercado Pago</div>
+                </div>
             </div>
         </div>
     </div>
@@ -384,6 +427,15 @@
     }
     window.addEventListener("resize", () => {
         if (r) r.resizeDrawingSurfaceToCanvas();
+    });
+
+    // CTA de compra: precio desde /api/config (fallback silencioso si no hay backend)
+    fetch("/api/config")
+        .then(r => r.json())
+        .then(cfg => { document.getElementById("buy-price").textContent = cfg.priceFormatted; })
+        .catch(() => { document.getElementById("buy-price").style.display = "none"; });
+    document.getElementById("btn-lo-quiero").addEventListener("click", () => {
+        if (typeof gtag === "function") gtag('event', 'begin_checkout');
     });
 
     // SCROLL SPY
