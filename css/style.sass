@@ -1,0 +1,83 @@
+$screen-sm-min: "min-width: 768px"
+$screen-md-min: "min-width: 992px"
+$screen-lg-min: "min-width: 1200px"
+
+
+
+
+#navbar-wrapper
+    position: sticky
+    top: 0
+    left: 0
+    right: 0
+    background: rgba(255,255,255,.75)
+    margin: 0
+    padding: 8px
+    backdrop-filter: blur(20px)
+    box-shadow: 0 0px 10px rgba(0,0,0,.5)
+    z-index: 100
+
+
+
+nav.navbar
+    padding: 0
+    margin: 0
+    display: flex
+    justify-content: center
+    @media ($screen-sm-min)
+        justify-content: space-between
+
+ul.navbar-items
+    display: flex
+    list-style: none
+    flex-direction: row
+    flex-wrap: nowrap
+    column-gap: 2px
+    padding: 0
+    margin: 0
+
+li.navbar-item
+    padding: 4px 12px
+    border-radius: 8px
+    font-size: 16px
+    font-weight: bold
+    text-transform: uppercase
+    font-family: 'Lexend'
+    text-align: center
+
+li.navbar-item a
+    text-decoration: none
+
+li.navbar-item a.active
+    color: #0bd87b
+    text-decoration: underline
+
+.slider-container
+    padding-left: 48px
+    padding-right: 48px
+
+.slider-indicators > *
+    background-color: #ccc !important
+
+.slider-indicators>.active
+    background-color: #fac213 !important
+
+.slider-container
+    padding-bottom: 50px !important
+
+/**********************/
+/// WhatsApp FAB //////
+/********************/
+
+.fab#whatsapp
+    position: fixed
+    bottom: 32px
+    right: 32px
+    z-index: 100
+    width: 64px
+    height: 64px
+    display: flex
+    justify-content: center
+    align-items: center
+    filter: drop-shadow(0px 0px 8px rgba(0,0,0,.5))
+    transition: all 0.3s ease-in-out

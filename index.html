@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU NEGOCIO EN MODO ÉXITO - Patricia Abdón</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider-extensions.min.js" crossorigin="anonymous" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #hero {
+            padding-top: 24px;
+            background-color:#000000 ;
+            transition: background-color 0.6s ease;
+            text-align: center;
+            max-height: 624px;
+            height: 624px;
+            touch-action: pan-y;
+            
+        }
+        #bio {
+             background-color: #e2e2e2 ;
+             text-align: left;
+        }
+
+        #bio, #vista-libro, #contacto {
+            scroll-margin-top: 100px
+        }
+        #canvas {
+            max-height: 600px;
+            height: 600px;
+            pointer-events: none;
+        }
+        h1, h2, h3, h4 {
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+        }
+        h2 {
+            font-size: 32px;
+            font-weight: 500;
+        }
+        h3 {
+            font-size: 28px;
+            font-weight: 400;
+        }
+        h4 {
+            font-size: 24px;
+            font-weight: 400;
+        }
+        p {
+            font-family: "Lexend", sans-serif;
+            font-weight: 300;
+            font-style: normal; 
+        }
+        .author {
+            font-family: "Lexend", sans-serif;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 24px;
+        }
+        .author-photo {
+            border-radius: 16px;
+        }
+        footer {
+            background-color: #000000;
+            color: #e2e2e2;
+        }
+        a {
+            color: #000000;
+        }
+        .slide-chapter {
+            color: rgba(0, 0, 0, .75);
+            font-size: 64px;
+            z-index: 1;
+            font-weight: 300;
+            padding-left: 16px;
+            display: flex;
+            justify-content: flex-end;
+            flex-direction: column;
+            align-items: flex-start;
+            background: linear-gradient(45deg,rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 49%, rgba(255, 255, 255, 0) 100%);
+        }
+        .card {
+            overflow: hidden;
+        }
+        .card-body {
+            min-height: 180px;
+        }
+        .card-body:before {
+            content: "";
+            position: absolute;
+            right: -20px;
+            bottom: 75px;
+            font-size: 150px;
+            font-weight: bold;
+            opacity: .1;
+            line-height: 0px;
+        }
+        .card-body-1:before {
+            content: "1";
+        }
+        .card-body-2:before {
+            content: "2";
+        }
+        .card-body-3:before {
+            content: "3";
+        }
+        .card-body-4:before {
+            content: "4";
+        }
+        .card-body-5:before {
+            content: "5";
+        }
+        .card-body-6:before {
+            content: "6";
+        }
+        .card-body-7:before {
+            content: "7";
+        }
+        .card-body-8:before {
+            content: "8";
+        }
+        .card-body-9:before {
+            content: "9";
+        }
+        .card-body-10:before {
+            content: "10";
+        }
+    </style>
+
+</head>
+<body id="theBody">
+    <section class="container-fluid " id="navbar-wrapper">
+        <div class="container">
+            <nav class="navbar">
+                <img src="img/patricia-abdon.svg" alt="Patricia Abdón" width="201" height="56">
+                <ul class="navbar-items">
+                    <li class="navbar-item"><a href="#bio">¿Quién soy?</a></li>
+                    <li class="navbar-item"><a href="#vista-libro">El libro</a></li>
+                    <li class="navbar-item"><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+    <section class="container-fluid" id="hero">
+        <div class="row">
+            <canvas id="canvas" width="480" height="600"></canvas>
+        </div>
+    </section>
+<section class="container-fluid" id="bio">
+    <div class="container">
+        <div class="row pt-4 pb-4">
+            <div class="col-12 col-sm-8">
+                <h1>¿Quién soy?</h1>
+                <p>Soy la creadora y escritora de este libro, pensado para acompañar a quienes emprenden. Mi vocación por el desarrollo comercial y estratégico me llevó a crear recursos que facilitan el camino desde la planificación hasta la ejecución.</p>
+                <p>Soy Licenciada en Marketing, con posgrado en Administración de Empresas y especialización en Negocios Internacionales. Me mantengo en continua formación, participando en programas y encuentros que actualizan mi mirada sobre el mercado.</p>
+                <p>Dirijo Estética Link, una comunidad que impulsa la formación y el crecimiento profesional, y organizo su evento anual, reconocido en Latinoamérica por reunir a referentes del sector.</p>
+                <p>Soy fundadora de Glowmood, mi marca de productos de maderoterapia y cuidado facial, y me desempeño como disertante y capacitadora en marketing, comunicación, ventas y desarrollo comercial.</p>
+                <p>Apasionada y perseverante, busco equilibrar la ansiedad con la confianza en los procesos. Creo que las variables del mercado no son un límite, sino una oportunidad para adaptarse y crecer. Con esa filosofía construí un camino que integra estrategia, creatividad y visión innovadora.</p>
+            </div>
+            <div class="col-12 col-sm-4">
+                <img src="img/patricia-abdon.jpg?ac=1" alt="Patricia Abdón" class="author-photo img-fluid">
+                <div class="author">Patricia Abdón</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container-fluid" id="vista-libro">
+    <div class="container pt-4">
+        <div class="row">
+            <div class="col-12 col-sm-4">
+                <img src="img/libro.png" alt="TU NEGOCIO EN MODO ÉXITO" class="img-fluid">
+            </div>
+            <div class="col-12 col-sm-8">
+                <h1>El libro</h1>
+                <p>El éxito en el ámbito comercial y estratégico no es el resultado del azar, sino de un camino estructurado que requiere planificación, conocimiento y aplicación efectiva de diversas estrategias. Este libro está diseñado como una guía práctica y reflexiva que acompaña al lector a través de diez capítulos interconectados, cada uno abordando un aspecto esencial para potenciar el desempeño comercial.</p>
+                <p>A lo largo de estas páginas, recorreremos un itinerario que inicia con los fundamentos y se profundiza en pilares clave para la construcción de un negocio sólido, rentable y competitivo. A continuación, una visión general de lo que encontrarás en este recorrido:</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container-fluid p-0 m-0" id="libro-secciones">
+        <div class="swiffy-slider slider-item-show4 slider-nav-animation-appear slider-nav-round slider-nav-visible">
+            <ul class="slider-container">
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c1.png" class="card-img-top" loading="lazy" alt="Construyendo un camino hacia el éxito">
+                        </div>
+                        <div class="card-body card-body-1 p-3 p-xl-5">
+                            <h3 class="card-title">Construyendo un camino hacia el éxito</h3>
+                            <p class="card-text">Iniciamos con la importancia de una visión clara, la definición de objetivos estratégicos y la planificación necesaria para construir un negocio sólido.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c2.png" class="card-img-top" loading="lazy" alt="El valor más preciado">
+                        </div>
+                        <div class="card-body card-body-2 p-3 p-xl-5">
+                            <h3 class="card-title">El valor más preciado</h3>
+                            <p class="card-text">Exploramos la importancia del cliente como el recurso más valioso, comprendiendo sus necesidades y expectativas para fortalecer la relación con él.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c3.png" class="card-img-top" loading="lazy" alt="Marcar el rumbo">
+                        </div>
+                        <div class="card-body card-body-3 p-3 p-xl-5">
+                            <h3 class="card-title">Camino hacia la fidelización</h3>
+                            <p class="card-text">Analizamos estrategias y técnicas efectivas para convertir a los clientes en seguidores leales de la marca y mantener su confianza a largo plazo.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c4.png" class="card-img-top" loading="lazy" alt="Llegar al corazón">
+                        </div>
+                        <div class="card-body card-body-4 p-3 p-xl-5">
+                            <h3 class="card-title">Llegar al corazón</h3>
+                            <p class="card-text">Nos adentramos en la importancia de generar una conexión emocional con los clientes, logrando que la marca sea parte de su estilo de vida.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c5.png" class="card-img-top" loading="lazy" alt="Conectar con las emociones">
+                        </div>
+                        <div class="card-body card-body-5 p-3 p-xl-5">
+                            <h3 class="card-title">Conectar con las emociones</h3>
+                            <p class="card-text">Descubrimos cómo el marketing emocional influye en la toma de decisiones y cómo se pueden diseñar experiencias memorables.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c6.png" class="card-img-top" loading="lazy" alt="Dime cómo te llamas y te diré quién eres">
+                        </div>
+                        <div class="card-body card-body-6 p-3 p-xl-5">
+                            <h3 class="card-title">Dime cómo te llamas y te diré quién eres</h3>
+                            <p class="card-text">La identidad de marca es clave. Aquí exploramos cómo construir una identidad fuerte, coherente y alineada con los valores del negocio.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c7.png" class="card-img-top" loading="lazy" alt="Impulsando el negocio">
+                        </div>
+                        <div class="card-body card-body-7 p-3 p-xl-5">
+                            <h3 class="card-title">Impulsando el negocio</h3>
+                            <p class="card-text">Estrategias comerciales y tácticas para mejorar la visibilidad, el posicionamiento y el crecimiento del negocio.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c8.png" class="card-img-top" loading="lazy" alt="Marketing sensorial">
+                        </div>
+                        <div class="card-body card-body-8 p-3 p-xl-5">
+                            <h3 class="card-title">Marketing sensorial</h3>
+                            <p class="card-text">Cómo los sentidos influyen en la percepción del cliente y cómo podemos aprovecharlos para fortalecer la experiencia de compra.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c9.png" class="card-img-top" loading="lazy" alt="Sí quiero">
+                        </div>
+                        <div class="card-body card-body-9 p-3 p-xl-5">
+                            <h3 class="card-title">Sí quiero</h3>
+                            <p class="card-text">Abordamos el cierre de ventas, explorando estrategias y técnicas efectivas para convertir el interés en una decisión de compra definitiva.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="card shadow h-100">
+                        <div class="ratio ratio-16x9">
+                            <img src="img/c10.png" class="card-img-top" loading="lazy" alt="Marcar el rumbo">
+                        </div>
+                        <div class="card-body card-body-10 p-3 p-xl-5">
+                            <h3 class="card-title">Marcar el rumbo</h3>
+                            <p class="card-text">Concluimos con la importancia de la sostenibilidad del negocio, estableciendo una visión a largo plazo y adaptándose a los cambios del mercado.</p>
+                        </div>
+                    </div>
+                </li>
+                
+            </ul>
+
+            <button type="button" class="slider-nav" aria-label="Anterior"></button>
+            <button type="button" class="slider-nav slider-nav-next" aria-label="Siguiente"></button>
+
+            <div class="slider-indicators">
+                <button class="active" aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+                <button aria-label="Ir a la slide"></button>
+
+            </div>
+        </div>
+    
+</section>
+<section class="container-fluid" id="contacto">
+    <div class="container">
+        <div class="row text-center pt-4 pb-4">
+            <div class="col-12 pb-4">
+                <h1>Contacto</h1>
+            </div>
+            <div class="col-12 col-sm-4"><a href="https://www.instagram.com/soypatricia.abdon"><img src="img/instagram.svg?ac=1" alt="Instgram: @soypatricia.abdon" width="48" height="48"><h4 class="pt-1">@soypatricia.abdon</h4></a></div>
+            <div class="col-12 col-sm-4"><a href="https://open.spotify.com/user/316wed263jjqnykrrquf2kzkgfp4"><img src="img/spotify.svg?ac=1" alt="Spotify: Soy Patricia Abdón" width="48" height="48"><h4 class="pt-1">Soy Patricia Abdón</h4></a></div>
+            <div class="col-12 col-sm-4"><a href="https://www.youtube.com/patriciaabdon"><img src="img/youtube.svg?ac=1" alt="YouTube: @PatriciaAbdon" width="48" height="48"><h4 class="pt-1">@PatriciaAbdon</h4></a></div>
+
+        </div>
+    </div>
+</section>
+
+<div class="fab" id="whatsapp">
+    <a class="fab-whatsapp" href="https://wa.me/5493515907616#">
+        <img src="img/whatsapp.png" width="48" height="48" alt="Contactame por WhatsApp">
+    </a>
+</div>
+<footer class="pt-4 pb-4 text-center">
+    Patricia Abdón - 2025
+</footer>
+
+<script src="https://unpkg.com/@rive-app/canvas"></script>
+<script>
+    const r = new rive.Rive({
+        src: "assets/book-cover-motion.riv",
+        // OR the path to a discoverable and public Rive asset
+        // src: '/public/example.riv',
+        canvas: document.getElementById("canvas"),
+        autoplay: true,
+        // artboard: "Artboard", // Optional. If not supplied the default is selected
+        stateMachines: "Design",
+        autoBind: true,
+        onLoad: () => {
+            r.resizeDrawingSurfaceToCanvas();
+            setTimeout(changeBackground, 2500);
+        },
+        onStateChange: (event) => {
+        console.log("State changed:", event.data);
+        }
+    });
+    function changeBackground() {
+        document.getElementById("hero").style.backgroundColor = "white";
+        console.log("changeBackground()");
+
+    }
+    window.addEventListener("resize", () => {
+        if (r) r.resizeDrawingSurfaceToCanvas();
+    });
+
+    // SCROLL SPY
+    const navLinks = document.querySelectorAll('nav a');
+
+    // Create observer
+    const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const id = entry.target.getAttribute('id');
+    const link = document.querySelector(`nav a[href="#${id}"]`);
+
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, {
+  rootMargin: "-40% 0px -40% 0px",  // activation zone is the center 20% of the screen
+  threshold: 0
+});
+
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BES6SPZP0F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BES6SPZP0F');
+</script>
+
+
+
+
+</body>
+</html>

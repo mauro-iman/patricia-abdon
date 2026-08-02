@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU NEGOCIO EN MODO ÉXITO - Patricia Abdón</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color:#000000 ;
+            transition: background-color 0.6s ease;
+        }
+        #theBody {
+            padding: 24px 0px;
+        }
+        .bio {
+             background-color: rgba(0,0,0,1) ;
+        }
+        #canvas {
+
+        }
+    </style>
+
+</head>
+<body id="theBody">
+<canvas id="canvas" width="480" height="600"></canvas>
+<section class="bio">
+    <h1>¿Quién soy?</h1>
+    <p>Soy creadora y escritora de este libro, lo concebí con el propósito de acompañar el crecimiento de quienes deciden emprender un negocio. Mi vocación por el desarrollo comercial y estratégico me ha llevado a diseñar recursos y enfoques que facilitan el camino hacia el éxito, desde la planificación hasta la ejecución.</p>
+    <p>>Cuento con una Licenciatura en Marketing, un posgrado en Administración de Empresas y una especialización en Negocios Internacionales. </p>
+    <p>En el transcurso de mi carrera, he participado en múltiples programas de actualización profesional y encuentros de negocios, lo que me permite mantener una mirada actualizada y proactiva sobre las tendencias del mercado.</p>
+    <img src="">
+    <h2>Patricia Abdón</h2>
+</section>
+
+<script src="https://unpkg.com/@rive-app/canvas"></script>
+<script>
+    const r = new rive.Rive({
+        src: "assets/book-cover-motion.riv",
+        // OR the path to a discoverable and public Rive asset
+        // src: '/public/example.riv',
+        canvas: document.getElementById("canvas"),
+        autoplay: true,
+        // artboard: "Artboard", // Optional. If not supplied the default is selected
+        stateMachines: "Design",
+        autoBind: true,
+        onLoad: () => {
+            r.resizeDrawingSurfaceToCanvas();
+            setTimeout(changeBackground, 2500);
+        },
+        onStateChange: (event) => {
+        console.log("State changed:", event.data);
+        }
+    });
+    function changeBackground() {
+        document.getElementById("theBody").style.backgroundColor = "white";
+        console.log("changeBackground()");
+
+    }
+</script>
+</body>
+</html>
